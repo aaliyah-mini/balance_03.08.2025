@@ -1,0 +1,122 @@
+/*
+Написать консольное приложение "Банкомат",
+где пользователь сможе:
+1) Пополнить баланс
+2) Снимать баланс
+3) Просматривать баланс
+
+Реализация должна быть при помощи инкапсуляции.
+
+
+Проект мне на проверку сдать через Git 
+
+*/
+
+
+
+#include <iostream>
+
+
+using namespace std;
+
+//Инкапсуляция
+
+class ATM
+{
+private:
+    int balance;
+
+public:
+    void firstBalace(int sum) {
+        balance = sum;
+    }
+
+
+    void addBalance(int money)
+    {
+        balance = balance + money; // пополнение баланса
+    }
+    
+    void minusBalance(int money) {
+        balance = balance - money;     // снятие с баланса
+    }
+
+    int getBalance() {
+        return balance; // просмотр баланса
+    }
+
+};
+
+
+
+int main()
+{
+    setlocale(0, "");
+    system("chcp 1251");
+
+    int choice;
+    int amount;
+
+    int firstSum = 0;
+
+    ATM p1;
+
+    cout << " --- Банковский баланс карты --- " << endl;
+
+    p1.firstBalace(firstSum);
+
+    while (true) {
+        cout << "\nВыберите операцию:\n";
+        cout << "1. Пополнить баланс\n";
+        cout << "2. Просмотреть баланс\n";
+        cout << "3. Снять деньги\n";
+        cout << "4. Выйти\n";
+        cout << "Ваш выбор: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1: // Пополнение
+            cout << "Введите сумму для пополнения: ";
+            cin >> amount;
+
+            if (amount > 0) {
+
+                p1.addBalance(amount);
+
+                cout << "Успешно! Новый баланс: " << p1.getBalance() << " руб. \n";
+            }
+            else {
+                cout << "Ошибка: сумма должна быть положительной!\n";
+            }
+            break;
+
+        case 2: // Просмотр баланса
+            cout << "Текущий баланс: " << p1.getBalance() << " руб. \n";
+            break;
+
+        case 3: // Снятие денег
+            cout << "Введите сумму для снятия: ";
+            cin >> amount;
+            if (amount > p1.getBalance()) {
+                cout << "Ошибка: недостаточно средств!\n";
+            }
+            else if (amount <= 0) {
+                cout << "Ошибка: сумма должна быть положительной!\n";
+            }
+            else {
+                p1.minusBalance(amount);
+                cout << "Успешно! Новый баланс: " << p1.getBalance() << " руб. \n";
+            }
+            break;
+
+        case 4: // Выход
+            cout << "Выход из банкомата!\n";
+            return 0;
+
+        default: // Неверный ввод
+            cout << "Ошибка: выберите операцию из списка (1-4)!\n";
+        }
+    }
+
+
+}
